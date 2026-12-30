@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koh Wei Zhi</title>
+<meta name="claude:search" content="A two-page developer portfolio for Koh Wei Zhi, a computing science student in Singapore. The main page has an introduction, three featured projects, skills, education and contact details; the projects page describes all eleven projects. A field of dots morphs into a new animated scene as you scroll or change page. Minimal white or black design with one orange-red accent.">
+<meta name="description" content="Koh Wei Zhi, computing science student in Singapore. Data-heavy web apps, computer vision and robot firmware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#141414,#f2f2f2);--dim:light-dark(#5e5e5e,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--hot:light-dark(#e8380d,#ff5c33);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Funnel Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Funnel Display","Funnel Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.4vw,76px);letter-spacing:-.008em;white-space:nowrap}
+/* the gap before the slanted W looks wider than the one before Z, so pull it in a little */
+.name .w:nth-child(2){margin-left:-.06em}
+/* the header name steps in once the big one has scrolled away */
+header b{transition:opacity .4s,transform .5s var(--ease),visibility .4s}header.top0:has(#back[hidden]) b{opacity:0;visibility:hidden;transform:translateY(8px)}
+h2{font-size:clamp(34px,4.2vw,56px)}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+ul{list-style:none;margin:0;padding:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:2px}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(20px,3vw)}
+
+/* links: the underline leaves right and returns from the left */
+.u{display:inline-block;padding-block:9px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 1.5px no-repeat;transition:background-size .45s var(--ease),color .2s}
+.u:hover{color:var(--hot);animation:sweep .7s var(--ease)}
+@keyframes sweep{0%{background-size:100% 1.5px;background-position:100% calc(100% - 7px)}45%{background-size:0 1.5px;background-position:100% calc(100% - 7px)}46%{background-size:0 1.5px;background-position:0 calc(100% - 7px)}100%{background-size:100% 1.5px;background-position:0 calc(100% - 7px)}}
+
+/* word-by-word mask reveal */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;transition:transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.pre .w>span{transform:translateY(115%)}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+header b{font:600 18px "Funnel Display",system-ui,sans-serif}
+nav{display:flex;gap:clamp(14px,2.4vw,30px);position:relative}
+nav a{padding:11px 0;font-weight:500;font-size:16px;color:var(--dim);transition:color .25s}
+nav a:hover,nav a.on{color:var(--ink)}
+#ink{position:absolute;bottom:8px;left:0;height:2px;width:0;background:var(--hot);transition:transform .5s var(--ease),width .5s var(--ease)}
+#bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+
+/* stage: text on the left, one sticky dot field on the right */
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,72px)}
+.pin{grid-column:2;grid-row:1;position:sticky;top:64px;height:calc(100svh - 64px);margin-right:calc((100vw - min(1240px,100vw))/-2)}
+.pin canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.text{grid-column:1;grid-row:1}
+.text>*{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:56px}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:4px 26px}
+.pick{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.pick a{min-height:44px;color:var(--dim);display:flex;align-items:center;gap:9px;transition:color .25s}
+.pick a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .5s var(--ease)}
+.pick a:hover,.pick .on{color:var(--ink)}
+.pick .on::before{background:var(--hot);transform:scale(1.5)}
+.tech{color:var(--dim);font-size:15px}
+.text article>h3{font-size:clamp(32px,3.6vw,48px)}
+[hidden]{display:none!important}
+.all{display:block;background:var(--ink);color:var(--bg);transition:background .35s}.all:hover{background:var(--hot)}
+.all .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(30px,4.5vw,60px)}
+.all strong{font:600 clamp(28px,4.6vw,64px)/1.05 "Funnel Display",system-ui,sans-serif;letter-spacing:-.03em}
+.all svg{flex:none;width:clamp(34px,5vw,68px);stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .6s var(--ease)}.all:hover svg{transform:translateX(14px)}
+h1:focus{outline:none}
+.does{border-top:1px solid var(--line);padding-top:18px}.does h3{font-size:20px;margin-bottom:10px}
+.does li{position:relative;padding:4px 0 4px 20px;max-width:60ch}.does li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.gal{max-width:520px;display:grid;gap:10px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#0a0b0d}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/3;cursor:zoom-in}
+.track .vid{aspect-ratio:16/9;position:relative;cursor:auto;color:#fff}
+.vid button,.vid iframe,.vid p{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid button{cursor:pointer;background:#1b1b1b}.vid img{object-fit:cover;opacity:.85;transition:opacity .3s}.vid button:hover img{opacity:1}
+.vid i{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--hot);display:grid;place-items:center;transition:transform .45s var(--ease)}.vid button:hover i{transform:scale(1.12)}
+.vid i svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.vid p{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 40px;text-align:center;background:#1b1b1b}
+.track:focus-visible,.track button:focus-visible{outline-offset:-3px}
+.track img{width:100%;height:100%;object-fit:contain}
+.frame{position:relative}
+.ctl{display:flex;justify-content:space-between;gap:16px}
+.ctl p{font-size:15px;line-height:1.4}.ctl span{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}.ctl span{flex:none}
+.frame>button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);transition:background .25s,color .25s,opacity .25s}
+.frame>button{position:absolute;top:calc(50% - 22px);left:-16px;background:var(--bg)}.frame>button:last-child{left:auto;right:-16px}
+.frame>button:hover{background:var(--hot);color:var(--bg)}.frame>button:disabled{opacity:0;pointer-events:none}
+@media(min-width:1300px){.frame>button{left:-56px}.frame>button:last-child{right:-56px}}
+.frame>button svg,#zoom svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none}
+#zoom{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;color:#fff}
+#zoom[open]{display:grid;place-items:center}#zoom::backdrop{background:rgb(0 0 0/.88)}
+#zoom img{max-width:94vw;max-height:86dvh;width:min(1100px,94vw);height:auto;object-fit:contain;border-radius:10px}
+#zoom button,#back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;font-weight:500;font-size:16px;white-space:nowrap;transition:background .25s,color .25s}
+#zoom button{position:fixed;top:14px;left:max(14px,3vw);background:#fff;color:#141414}#zoom button:hover{background:var(--hot)}
+#back{overflow:hidden;margin-right:auto;margin-left:22px;background:var(--ink);color:var(--bg);animation:pop .45s var(--ease)}#back:hover{background:var(--hot)}
+#back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .4s var(--ease)}#back:hover svg{transform:translateX(-4px)}
+.view{overflow-x:clip}
+#back span{display:inline-block}
+@keyframes pop{from{opacity:0;transform:translateX(28px)}}
+@media(max-width:860px){body footer .wrap{padding-bottom:88px}#back{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));margin:0;box-shadow:0 2px 14px rgb(0 0 0/.25)}}
+.text>.intro{min-height:72svh}
+.bars{display:grid;gap:9px;max-width:460px;font-size:15px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:12px;align-items:center}
+.bars i{height:10px;background:var(--line);transform-origin:0 0;width:var(--v);transition:transform 1.1s var(--ease) .15s}
+.bars .me i{background:var(--hot)}.bars .me{font-weight:600}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pre .bars i,.pre.bars i{transform:scaleX(0)}
+.note{font-size:14px;color:var(--dim)}
+
+.band{padding-block:clamp(64px,9vw,128px)}
+.band>.wrap>h2{margin-bottom:clamp(28px,4vw,52px)}
+.more li{border-top:1px solid var(--line);position:relative}
+.more li:last-child{border-bottom:1px solid var(--line)}
+.more li>button{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 24px;gap:8px 24px;align-items:center;padding:22px 0;transition:padding .5s var(--ease)}
+.more h3{font-size:clamp(22px,2.3vw,30px);transition:color .25s}
+.more li>button>span{color:var(--dim)}
+.more li>button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .5s var(--ease)}
+.more li>button:hover,.more .open>button{padding-left:18px}
+.more li>button:hover h3,.more .open h3{color:var(--hot)}
+.more .open>button svg{transform:rotate(45deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease),visibility .55s;visibility:hidden}
+.open .fold{grid-template-rows:1fr;visibility:visible}
+.fold>div{overflow:hidden;padding-left:18px}
+.fold .gal{max-width:640px;margin:8px 60px 18px}.fold .track{background:var(--line)}.fold .track>*{aspect-ratio:16/9}.fold .frame>button{left:-56px}.fold .frame>button:last-child{left:auto;right:-56px}
+.gal.tall{max-width:300px}.gal.tall .track>*{aspect-ratio:403/487}.fold .gal.tall,.fold .gal.one{margin-left:0}.fold .one:not(.tall) .track>*{aspect-ratio:auto}.fold .one:not(.tall) img{height:auto;display:block}
+.fold p{padding-bottom:12px}.fold .ctl p{padding:0}.fold .u{margin-bottom:18px}.fold .note{padding-bottom:26px}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;margin-bottom:clamp(28px,4vw,52px)}
+.get{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:500;transition:background .25s}.get:hover{background:var(--hot)}
+.get svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.get:hover .drop{animation:drop .7s var(--ease)}}
+@keyframes drop{45%{transform:translateY(16px);opacity:0}46%{transform:translateY(-14px);opacity:0}}
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:20px 40px;padding-block:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
+.part:last-child{padding-bottom:0}
+.part h3{font-size:24px}.part h4{margin:0;font:600 19px/1.35 "Funnel Sans",system-ui,sans-serif;letter-spacing:0}
+.part ol{display:grid;margin:0;padding:0;list-style:none}
+/* a stop on the timeline: date, dot on the line, what happened */
+.stop{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 72px;position:relative;padding-bottom:36px}.stop:last-child{padding-bottom:0}
+.when{color:var(--dim);line-height:1.6;font-variant-numeric:tabular-nums}
+.stop::before{content:"";position:absolute;left:201px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink);transition:transform .6s var(--ease)}
+.stop::after{content:"";position:absolute;left:206px;top:24px;bottom:-1px;width:1px;background:var(--dim);transform-origin:0 0;transition:transform 1s var(--ease) .25s}.stop:last-child::after{display:none}
+.main::before,.now::before{background:var(--hot);box-shadow:none}
+.stop>*{transition:opacity .6s var(--ease),transform .6s var(--ease)}.stop>div{transition-delay:.12s}
+.stop.pre::before{transform:scale(0)}.stop.pre::after{transform:scaleY(0)}.stop.pre>*{opacity:0;transform:translateX(24px)}.stop.pre>.when{transform:translateX(-16px)}
+.main h4{font-size:24px;line-height:1.25;margin-top:-1px}.at{color:var(--dim)}.stop p:not(.at){margin-top:6px;max-width:56ch}
+.main ul{margin-top:10px}.main ul li{position:relative;padding:4px 0 4px 20px;max-width:58ch}.main ul li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px}.certs p{color:var(--dim)}
+.skills{display:flex;flex-wrap:wrap;gap:2px 20px;font:500 clamp(20px,2vw,26px)/1.3 "Funnel Display",system-ui,sans-serif}
+.skills button{min-height:44px;transition:color .25s,opacity .25s}
+.skills:has(.on) button:not(.on){opacity:.32}
+.skills .on{color:var(--hot)}
+#used{min-height:3.2em;margin-top:14px;color:var(--dim)}
+
+footer{background:var(--hot);color:light-dark(#fff,#0f0f0f);overflow:clip}
+footer .wrap{padding-block:clamp(64px,9vw,120px) 36px}
+footer h2{margin-bottom:22px}
+#mail{font:600 clamp(24px,5.6vw,76px)/1.15 "Funnel Display",system-ui,sans-serif;letter-spacing:-.03em;display:block;white-space:nowrap;padding-block:8px}
+#mail span{display:inline-block;transition:transform .5s var(--ease)}
+footer .u:hover{color:inherit}
+footer :focus-visible{outline-color:currentColor}
+footer .row{margin-top:24px;justify-content:space-between;align-items:center}
+footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
+
+@media(max-width:860px){
+ .stage{display:block}h1{font-size:clamp(44px,13vw,72px)}
+ .pin{height:42svh;margin:0 -20px;z-index:2;background:var(--bg)}
+ .text>*,.text>.intro{min-height:0;justify-content:flex-start;padding-block:28px 72px}
+ .text>:first-child{padding-bottom:88px}
+ .text>:not(:first-child){scroll-margin-top:42svh}
+ .part{grid-template-columns:minmax(0,1fr)}
+ .stop{grid-template-columns:minmax(0,1fr);gap:2px;padding-left:30px}.stop::before{left:0}.stop::after{left:5px}
+ .more li>button{grid-template-columns:minmax(0,1fr) 24px}.more li>button>span{grid-row:2}
+ .fold .gal{margin:8px 18px 18px 0}.fold .frame>button{left:-14px}.fold .frame>button:last-child{left:auto;right:-14px}
+}
+@media(max-width:480px){nav a{font-size:15px}.bars div{grid-template-columns:118px minmax(0,1fr) 50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b><a href="#home">Koh Wei Zhi</a></b><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span></span></button>
+<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><span id="ink"></span></nav></div><div id="bar"></div></header>
+
+<main>
+<div class="view" id="home" data-view="home">
+<div class="wrap stage">
+ <div class="pin"><canvas id="field" role="img" aria-label="A field of dots that rearranges itself into a scene for each part of the page"></canvas></div>
+ <div class="text">
+  <section data-scene="0">
+   <h1 class="r name">Koh Wei Zhi</h1>
+   <p class="lead">Computing Science student in Singapore. I build data-heavy web apps, computer vision tools and the occasional robot.</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta">GitHub</a><a class="u" target="_blank" rel="noopener" href="https://www.linkedin.com/in/wei-zhi-koh">LinkedIn</a><a class="u" href="#contact">Get in touch</a></div>
+   <div class="pick" id="pick" aria-label="Go to a project"></div>
+  </section>
+
+  <section id="about" data-scene="6">
+   <h2 class="r">About me</h2>
+   <p>I’m studying Computing Science at the Singapore Institute of Technology and the University of Glasgow.</p>
+   <p>Before that, I took a diploma in Engineering with Business at Nanyang Polytechnic and interned in warehouse administration at YCH Group. I coordinated customer shipments with logistics partners, prepared shipping documents such as airway bills, and used SAP and Excel to keep stock, orders and shipment statuses up to date.</p>
+   <p>Now I write software. Most of my projects take messy real-world data, like football results, street photos, attack logs or sensor readings, and turn it into something people can use.</p>
+   <div class="row"><a class="u" href="#projects">See my projects</a><a class="u" href="#contact">Get in touch</a></div>
+  </section>
+
+  <section class="intro" data-scene="7">
+   <h2 class="r">Featured projects</h2>
+   <p class="lead">Three projects that show what I can do: a football prediction app, an AI street-mapping tool and a cloud security system.</p>
+   <div class="row"><a class="u" href="#projects">Or see all 11</a></div>
+  </section>
+
+  <article data-scene="1">
+   <h3 class="r">FotGenie</h3>
+   <p>Predicts Premier League results and what players are worth, using 2,400+ matches and 2,100+ players from five data sources.</p>
+   <div class="gal" data-pictures="fotgenie"></div>
+   <p class="tech">Python, FastAPI, React, PostgreSQL, scikit-learn, CatBoost, Docker</p>
+   <div class="row"><a class="u" href="#fotgenie">See what it does</a><a class="u" target="_blank" rel="noopener" href="https://fotgenie.vercel.app/">Open the app</a></div>
+  </article>
+
+  <article data-scene="2">
+   <h3 class="r">Smart City Data Collection</h3>
+   <p>Turns 360° street-view images into organised map data for traffic and city planning.</p>
+   <p class="tech">Python, FastAPI, PostgreSQL/PostGIS, Leaflet, vision-language models. Team project, private code.</p>
+   <div class="row"><a class="u" href="#smart-city">See what it does</a></div>
+  </article>
+
+  <article data-scene="3">
+   <h3 class="r">Federated SSH Honeypots</h3>
+   <p>Detects SSH attacks by letting several organisations train one shared model without sharing their raw logs.</p>
+   <p class="tech">Python, AWS (EKS, S3), Kubernetes, Docker, Flower. Team project.</p>
+   <div class="row"><a class="u" href="#honeypots">See what it does</a><a class="u" target="_blank" rel="noopener" href="https://github.com/zhiyu-l/CSC3104-honeypot-fl">Read the code</a></div>
+  </article>
+ </div>
+</div>
+
+<a class="all" href="#projects"><span class="wrap"><strong>See all 11 projects</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></a>
+
+<section class="band" id="background"><div class="wrap">
+ <div class="top"><h2 class="r">Background</h2><a class="get" href="Koh-Wei-Zhi-Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 3v12M6.5 10l5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>Download résumé (PDF)</a></div>
+ <section class="part"><h3>Experience</h3><ol>
+  <li class="r stop main"><span class="when">Apr to Sep 2022</span><div><h4>Warehouse Administration Intern</h4><p class="at">YCH Group</p>
+   <ul><li>Coordinated customer shipments with third-party logistics providers to support timely delivery</li><li>Prepared shipping documents, including airway bills, for outgoing deliveries</li><li>Used SAP to check stock and update shipment statuses, and Excel to organise orders and packing lists</li></ul></div></li>
+  <li class="r stop"><span class="when">Apr to Aug 2023</span><div><h4>Warehouse Packer</h4><p class="at">SATS Food Services</p><p>Picked, checked and packed customer orders</p></div></li></ol></section>
+ <section class="part"><h3>Education</h3><ol>
+  <li class="r stop now"><span class="when">Sep 2025 to now</span><div><h4>BSc Computing Science</h4><p class="at">Singapore Institute of Technology and University of Glasgow</p><p>Object-oriented programming, data structures and algorithms, networking, cloud and distributed computing, and embedded systems</p></div></li>
+  <li class="r stop"><span class="when">Apr 2020 to Mar 2023</span><div><h4>Diploma in Engineering with Business</h4><p class="at">Nanyang Polytechnic</p><p>Director’s List, and a distinction in Engineering Economics</p></div></li></ol></section>
+ <section class="part"><h3>Skills</h3><div><div class="skills" id="skills"></div><p id="used" aria-live="polite">Pick a skill to see where I used it.</p></div></section>
+ <section class="part"><h3>Certifications</h3><ul class="certs">
+  <li><h4>AWS Academy Graduate</h4><p>Cloud Architecting and Cloud Foundations</p></li>
+  <li><h4>Docker and Kubernetes Fundamentals</h4><p>Dell</p></li>
+  <li><h4>Fundamentals of Deep Learning</h4><p>NVIDIA</p></li></ul></section>
+</div></section>
+</div>
+
+<div class="view" id="projects" data-view="projects" hidden>
+<div class="wrap stage">
+ <div class="pin"></div>
+ <div class="text">
+  <section data-scene="7">
+   <h1 class="r">Projects</h1>
+   <p class="lead">Eleven projects I’ve worked on, alone and in teams: web apps, computer vision, cloud security, a robot and a few smaller ones.</p>
+   <div class="pick" id="pick2" aria-label="Go to a project"></div>
+  </section>
+
+  <article id="fotgenie" data-scene="1">
+   <h2 class="r">FotGenie</h2>
+   <p>Predicts Premier League results and what players are worth, using 2,400+ matches and 2,100+ players from five data sources.</p>
+   <div class="does"><h3>What it does</h3><ul><li>Gives the chance of a home win, draw or away win before each match</li><li>Estimates a player’s market value and shows what drives it</li><li>Compares players with others in their position, with match heatmaps</li><li>Checks its past forecasts against the real results, and updates itself</li></ul></div>
+   <div class="gal" data-pictures="fotgenie"></div>
+   <div class="bars r" role="group" aria-label="Correct match results across three test seasons">
+    <div><span>Past averages</span><i style="--v:79.7%"></i><span>43.2%</span></div>
+    <div class="me"><span>FotGenie</span><i style="--v:96.9%"></i><span>52.5%</span></div>
+    <div><span>Bookmakers</span><i style="--v:100%"></i><span>54.2%</span></div>
+   </div>
+   <p class="note">Results called correctly over 1,140 matches in three past seasons. On 2025/26, the one season the model had never seen, it scored 47.6%.</p>
+   <p class="tech">Python, FastAPI, React, PostgreSQL, scikit-learn, CatBoost, Docker</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://fotgenie.vercel.app/">Open the app</a><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta/Football-data-analysis">Read the code</a></div>
+  </article>
+
+  <article id="smart-city" data-scene="2">
+   <h2 class="r">Smart City Data Collection</h2>
+   <p>Turns 360° street-view images into organised map data for traffic and city planning.</p>
+   <div class="does"><h3>What it does</h3><ul><li>Loads an uploaded road map and collects street-view images for the roads you pick</li><li>Uses AI vision models to find lane counts, traffic signs, traffic lights and crossings</li><li>Cross-checks each finding against OpenStreetMap and Mapillary</li><li>Shows the results on a map and exports them to Excel</li></ul></div>
+   <p class="tech">Python, FastAPI, PostgreSQL/PostGIS, Leaflet, vision-language models. Team project, private code.</p>
+  </article>
+
+  <article id="honeypots" data-scene="3">
+   <h2 class="r">Federated SSH Honeypots</h2>
+   <p>Detects SSH attacks by letting several organisations train one shared model without sharing their raw logs.</p>
+   <div class="does"><h3>What it does</h3><ul><li>Runs decoy SSH servers that record what attackers try</li><li>Turns those logs into training-ready data every night</li><li>Trains a model inside each organisation and combines only what it learned</li><li>Saves its progress each round, so a stopped run can resume</li></ul></div>
+   <p class="tech">Python, AWS (EKS, S3), Kubernetes, Docker, Flower. Team project.</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/zhiyu-l/CSC3104-honeypot-fl">Read the code</a></div>
+  </article>
+
+  <article id="smartrobo" data-scene="4">
+   <h2 class="r">SmartRobo</h2>
+   <p>A small robot car that drives a course on its own, running a real-time operating system on a Raspberry Pi Pico W.</p>
+   <div class="does"><h3>What it does</h3><ul><li>Follows a line and reads barcodes to know which way to turn</li><li>Stops at obstacles, picks a way around and finds the line again</li><li>Measures the height of humps it drives over</li><li>Cuts its motors when lifted or tipped over</li><li>Streams live status to a web dashboard</li></ul></div>
+   <div class="gal" data-videos="smartrobo"></div>
+   <p class="tech">C, micro T-Kernel 3.0, Raspberry Pi Pico W, MQTT. Team project.</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/Minnnnno/INF2004_SmartRobo">Read the code</a></div>
+  </article>
+
+  <article id="meerkat" data-scene="5">
+   <h2 class="r">Meerkat</h2>
+   <p>A preschool camera assistant, prototyped for HackRift 2026, that helps staff notice moments worth a second look.</p>
+   <div class="does"><h3>What it does</h3><ul><li>Tracks everyone in view and tells adults from children</li><li>Flags possible strikes, pushes or climbing as short clips for a person to review</li><li>Alerts the teacher when a child lingers in a watched area or a zone gets too full</li><li>Blurs faces by default for privacy</li></ul></div>
+   <div class="gal" data-videos="meerkat"></div>
+   <p class="tech">Python, YOLOv8-pose, OpenCV, Streamlit. Team project.</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/Minnnnno/Meerkat">Read the code</a></div>
+  </article>
+ </div>
+</div>
+
+<section class="band" id="team"><div class="wrap">
+ <h2 class="r">More projects</h2>
+ <ul class="more" id="more"></ul>
+</div></section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+ <h2 class="r">Let’s talk</h2>
+ <a id="mail" href="mailto:kohweizhi03@gmail.com" aria-label="kohweizhi03@gmail.com">kohweizhi03@gmail.com</a>
+ <div class="row"><div><button class="u" id="copy" aria-live="polite">Copy email</button><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta">GitHub</a><a class="u" target="_blank" rel="noopener" href="https://www.linkedin.com/in/wei-zhi-koh">LinkedIn</a><a class="u" href="Koh-Wei-Zhi-Resume.pdf" download>Résumé</a></div><button class="u" id="up">Back to top</button></div>
+</div></footer>
+
+<dialog id="zoom" aria-label="Enlarged picture"><img alt=""><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Back</button></dialog>
+
+<script src="content.js"></script>
+<script src="field.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
