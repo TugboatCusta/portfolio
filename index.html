@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Koh Wei Zhi</title>
-<meta name="claude:search" content="A two-page developer portfolio for Koh Wei Zhi, a computing science student in Singapore. The main page has an introduction, three featured projects, skills, education and contact details; the projects page describes all eleven projects. A field of dots morphs into a new animated scene as you scroll or change page. Minimal white or black design with one orange-red accent.">
+<meta name="claude:search" content="A developer portfolio for Koh Wei Zhi, a computing science student in Singapore. The main page has an introduction, three featured projects, skills, education and contact details; the projects page describes all eleven projects. A field of dots morphs into a new animated scene as you scroll or change page. Minimal white or black design with one orange-red accent.">
 <meta name="description" content="Koh Wei Zhi, computing science student in Singapore. Data-heavy web apps, computer vision and robot firmware.">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0f0f0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Funnel+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#141414,#f2f2f2);--dim:light-dark(#5e5e5e,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--hot:light-dark(#e8380d,#ff5c33);--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#141414,#f2f2f2);--dim:light-dark(#5e5e5e,#a3a3a3);--line:light-dark(#e2e2e2,#2b2b2b);--hot:light-dark(#d93209,#ff5c33);--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -26,13 +27,19 @@ p{margin:0;max-width:60ch;text-wrap:pretty}
 ul{list-style:none;margin:0;padding:0}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}li{text-wrap:pretty}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:2px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+#skip{position:fixed;left:16px;top:10px;z-index:9;padding:10px 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:500}#skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+/* buttons give a little when pressed */
+#back,.get,.shot,#zoom button,.frame>button,.vid button,#still{transition:transform .16s var(--ease),background .25s,color .25s,opacity .25s}#back:active,.get:active,.shot:active,#zoom button:active,.frame>button:active,#still:active{transform:scale(.97)}
+#still{position:absolute;right:max(20px,3vw);bottom:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--dim);background:var(--bg)}#still:hover{color:var(--ink)}#still svg{width:20px;height:20px;fill:currentColor}
+#still .go,.halt #still .stop2{display:none}.halt #still .go{display:block}.halt .flow ol::after{animation-play-state:paused}
 .wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:max(20px,3vw)}
 
 /* links: the underline leaves right and returns from the left */
 .u{display:inline-block;padding-block:9px;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 1.5px no-repeat;transition:background-size .45s var(--ease),color .2s}
-.u:hover{color:var(--hot);animation:sweep .7s var(--ease)}
+.u:hover{color:var(--hot)}@media(hover:hover) and (prefers-reduced-motion:no-preference){.u:hover{animation:sweep .7s var(--ease)}}
 @keyframes sweep{0%{background-size:100% 1.5px;background-position:100% calc(100% - 7px)}45%{background-size:0 1.5px;background-position:100% calc(100% - 7px)}46%{background-size:0 1.5px;background-position:0 calc(100% - 7px)}100%{background-size:100% 1.5px;background-position:0 calc(100% - 7px)}}
 
 /* word-by-word mask reveal */
@@ -44,9 +51,9 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
 header b{font:600 18px "Funnel Display",system-ui,sans-serif}
 nav{display:flex;gap:clamp(14px,2.4vw,30px);position:relative}
-nav a{padding:11px 0;font-weight:500;font-size:16px;color:var(--dim);transition:color .25s}
+nav a{white-space:nowrap;padding:11px 0;font-weight:500;font-size:16px;color:var(--dim);transition:color .25s}
 nav a:hover,nav a.on{color:var(--ink)}
-#ink{position:absolute;bottom:8px;left:0;height:2px;width:0;background:var(--hot);transition:transform .5s var(--ease),width .5s var(--ease)}
+#ink{position:absolute;bottom:8px;left:0;height:2px;width:100px;transform:scaleX(0);transform-origin:0 0;background:var(--hot);transition:transform .5s var(--ease)}
 #bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
 
 /* stage: text on the left, one sticky dot field on the right */
@@ -68,18 +75,18 @@ nav a:hover,nav a.on{color:var(--ink)}
 .all{display:block;background:var(--ink);color:var(--bg);transition:background .35s}.all:hover{background:var(--hot)}
 .all .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(30px,4.5vw,60px)}
 .all strong{font:600 clamp(28px,4.6vw,64px)/1.05 "Funnel Display",system-ui,sans-serif;letter-spacing:-.03em}
-.all svg{flex:none;width:clamp(34px,5vw,68px);stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .6s var(--ease)}.all:hover svg{transform:translateX(14px)}
+.all svg{flex:none;width:clamp(34px,5vw,68px);stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .6s var(--ease)}@media(hover:hover) and (prefers-reduced-motion:no-preference){.all:hover svg{transform:translateX(14px)}}
 h1:focus{outline:none}
 .does{border-top:1px solid var(--line);padding-top:18px}.does h3{font-size:20px;margin-bottom:10px}
 .does li{position:relative;padding:4px 0 4px 20px;max-width:60ch}.does li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
 .gal{max-width:520px;display:grid;gap:10px}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#0a0b0d}
+.track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#0a0b0d}
 .track::-webkit-scrollbar{display:none}
 .track>*{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/3;cursor:zoom-in}
 .track .vid{aspect-ratio:16/9;position:relative;cursor:auto;color:#fff}
 .vid button,.vid iframe,.vid p{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid button{cursor:pointer;background:#1b1b1b}.vid img{object-fit:cover;opacity:.85;transition:opacity .3s}.vid button:hover img{opacity:1}
-.vid i{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--hot);display:grid;place-items:center;transition:transform .45s var(--ease)}.vid button:hover i{transform:scale(1.12)}
+.vid i{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--hot);display:grid;place-items:center;transition:transform .45s var(--ease)}@media(hover:hover) and (prefers-reduced-motion:no-preference){.vid button:hover i{transform:scale(1.12)}}
 .vid i svg{width:30px;height:30px;fill:#fff;margin-left:4px}
 .vid p{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 40px;text-align:center;background:#1b1b1b}
 .track:focus-visible,.track button:focus-visible{outline-offset:-3px}
@@ -87,18 +94,18 @@ h1:focus{outline:none}
 .frame{position:relative}
 .ctl{display:flex;justify-content:space-between;gap:16px}
 .ctl p{font-size:15px;line-height:1.4}.ctl span{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}.ctl span{flex:none}
-.frame>button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);transition:background .25s,color .25s,opacity .25s}
+.frame>button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
 .frame>button{position:absolute;top:calc(50% - 22px);left:-16px;background:var(--bg)}.frame>button:last-child{left:auto;right:-16px}
 .frame>button:hover{background:var(--hot);color:var(--bg)}.frame>button:disabled{opacity:0;pointer-events:none}
 @media(min-width:1300px){.frame>button{left:-56px}.frame>button:last-child{right:-56px}}
 .frame>button svg,#zoom svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none}
 #zoom{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;color:#fff}
-#zoom[open]{display:grid;place-items:center}#zoom::backdrop{background:rgb(0 0 0/.88)}
+html:has(#zoom[open]){overflow:hidden;scrollbar-gutter:stable}#zoom[open]{display:grid;overscroll-behavior:contain;place-items:center}#zoom::backdrop{background:rgb(0 0 0/.88)}
 #zoom img{max-width:94vw;max-height:86dvh;width:min(1100px,94vw);height:auto;object-fit:contain;border-radius:10px}
-#zoom button,#back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;font-weight:500;font-size:16px;white-space:nowrap;transition:background .25s,color .25s}
+#zoom button,#back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;font-weight:500;font-size:16px;white-space:nowrap}
 #zoom button{position:fixed;top:14px;left:max(14px,3vw);background:#fff;color:#141414}#zoom button:hover{background:var(--hot)}
 #back{overflow:hidden;margin-right:auto;margin-left:22px;background:var(--ink);color:var(--bg);animation:pop .45s var(--ease)}#back:hover{background:var(--hot)}
-#back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .4s var(--ease)}#back:hover svg{transform:translateX(-4px)}
+#back svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .4s var(--ease)}@media(hover:hover) and (prefers-reduced-motion:no-preference){#back:hover svg{transform:translateX(-4px)}}
 .view{overflow-x:clip}
 #back span{display:inline-block}
 @keyframes pop{from{opacity:0;transform:translateX(28px)}}
@@ -116,14 +123,34 @@ h1:focus{outline:none}
 .band>.wrap>h2{margin-bottom:clamp(28px,4vw,52px)}
 .more li{border-top:1px solid var(--line);position:relative}
 .more li:last-child{border-bottom:1px solid var(--line)}
-.more li>button{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 24px;gap:8px 24px;align-items:center;padding:22px 0;transition:padding .5s var(--ease)}
-.more h3{font-size:clamp(22px,2.3vw,30px);transition:color .25s}
-.more li>button>span{color:var(--dim)}
-.more li>button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .5s var(--ease)}
-.more li>button:hover,.more .open>button{padding-left:18px}
-.more li>button:hover h3,.more .open h3{color:var(--hot)}
-.more .open>button svg{transform:rotate(45deg)}
-.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease),visibility .55s;visibility:hidden}
+.more h3>button{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 24px;gap:8px 24px;align-items:center;padding:22px 0;text-align:left}.more li button>*{transition:transform .25s var(--ease),color .25s}
+.more h3{letter-spacing:0;font-size:inherit}.more b{font:600 clamp(22px,2.3vw,30px)/1.05 "Funnel Display","Funnel Sans",system-ui,sans-serif;letter-spacing:-.025em}.more button>span{font:400 17px/1.6 "Funnel Sans",system-ui,sans-serif}
+.more h3>button>span{color:var(--dim)}
+.more h3>button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;transition:transform .25s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.more h3>button:hover>:not(svg){transform:translateX(18px)}}.more .open h3>button>:not(svg){transform:translateX(18px)}
+.more h3>button:hover b,.more .open h3 b{color:var(--hot)}
+.more .open h3 svg{transform:rotate(45deg)}
+.story .w>span{transition-duration:.55s;transition-delay:calc(var(--i)*25ms)}
+.story h1{font-size:clamp(38px,4.8vw,66px);white-space:normal}.story .text p:not(.tech){max-width:54ch}
+.meta{color:var(--dim)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;max-width:52ch}.steps li::before{content:counter(s);position:absolute;left:0;font-weight:600;color:var(--hot)}
+/* FotGenie story */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(24px,4vw,56px)}.shot{display:block;width:100%;border-radius:12px;overflow:hidden;background:#0a0b0d;cursor:zoom-in}.shot img{display:block;width:100%;height:auto;aspect-ratio:1.025;object-fit:cover;object-position:top;transition:transform .7s var(--ease)}.shots li:nth-child(n+3) img{aspect-ratio:1.445}@media(hover:hover) and (prefers-reduced-motion:no-preference){.shot:hover img{transform:scale(1.02)}}.shots h3{font-size:24px;margin:18px 0 8px}.shots p{color:var(--dim);max-width:54ch}
+.score h3{font-size:24px;margin-bottom:22px}.score .bars{max-width:none}.score .note{margin-top:18px}
+/* Meerkat story */
+.open1{padding-top:clamp(28px,3.2vw,48px)}.story .open1 h1{font-size:clamp(42px,5.4vw,74px);margin-bottom:18px}.open1 .lead{max-width:68ch;margin-bottom:clamp(28px,3vw,40px)}
+.open1 figure{margin:0}.open1 figcaption{display:flex;justify-content:space-between;gap:8px 48px;margin-top:14px}.open1 figcaption p{max-width:90ch;text-wrap:balance}.open1 figcaption p+p{flex:none}
+.flow{padding-top:0}.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}.flow li{padding-top:34px;position:relative}.flow li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.flow ol::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}.flow ol::after{content:"";position:absolute;left:0;top:0;width:100%;height:13px;transform-origin:6.5px 50%;background:radial-gradient(circle at 6.5px 50%,var(--hot) 6px,transparent 6.6px) 0 0/13px 100% no-repeat;animation:run 6s var(--ease) infinite}
+@keyframes run{0%,8%{transform:none}25%,33%{transform:translateX(calc(25% + 8px))}50%,58%{transform:translateX(calc(50% + 16px))}75%,90%{transform:translateX(calc(75% + 24px));opacity:1}97%{transform:translateX(calc(75% + 24px)) scale(3.4);opacity:0}98%,100%{transform:none;opacity:0}}
+.flow h3,.three h3{font-size:24px;margin-bottom:10px}.flow p,.three p{color:var(--dim)}
+.last>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,7vw,110px);align-items:center}.band.last h2{margin:0}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}.rules li:last-child{border-bottom:1px solid var(--line)}.rules h3{font-size:clamp(21px,2vw,27px)}.rules p{color:var(--dim)}
+.quiet{padding-top:0}.loop{display:block;width:100%;height:auto;border-radius:12px;background:#0a0b0d}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px)}
+.last{border-top:1px solid var(--line)}.last .lead{margin:22px 0 18px}.last .gal{max-width:none}.dots li{position:relative;padding:5px 0 5px 20px}.dots li::before{content:"";position:absolute;left:0;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--hot)}.last .tech{margin:20px 0 6px}
+@media(max-width:860px){.last>.wrap,.three,.shots{grid-template-columns:minmax(0,1fr)}
+ .flow ol{grid-template-columns:minmax(0,1fr);gap:28px}.flow li{padding:0 0 0 34px}.flow li::before{top:7px}.flow ol::before{left:6px;right:auto;top:12px;bottom:60px;width:1px;height:auto}.flow ol::after{display:none}.rules li{grid-template-columns:minmax(0,1fr)}.loop{--e:max(20px,3vw);width:calc(100% + 2*var(--e));max-width:none;margin-left:calc(-1*var(--e));border-radius:0}.open1 figcaption{flex-direction:column}}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease),visibility .25s;visibility:hidden}
 .open .fold{grid-template-rows:1fr;visibility:visible}
 .fold>div{overflow:hidden;padding-left:18px}
 .fold .gal{max-width:640px;margin:8px 60px 18px}.fold .track{background:var(--line)}.fold .track>*{aspect-ratio:16/9}.fold .frame>button{left:-56px}.fold .frame>button:last-child{left:auto;right:-56px}
@@ -131,9 +158,9 @@ h1:focus{outline:none}
 .fold p{padding-bottom:12px}.fold .ctl p{padding:0}.fold .u{margin-bottom:18px}.fold .note{padding-bottom:26px}
 
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;margin-bottom:clamp(28px,4vw,52px)}
-.get{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:500;transition:background .25s}.get:hover{background:var(--hot)}
+.get{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:500}.get:hover{background:var(--hot)}
 .get svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;overflow:hidden}
-@media(prefers-reduced-motion:no-preference){.get:hover .drop{animation:drop .7s var(--ease)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.get:hover .drop{animation:drop .7s var(--ease)}}
 @keyframes drop{45%{transform:translateY(16px);opacity:0}46%{transform:translateY(-14px);opacity:0}}
 .part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:20px 40px;padding-block:clamp(28px,3.4vw,44px);border-top:1px solid var(--line)}
 .part:last-child{padding-bottom:0}
@@ -174,24 +201,27 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
  .text>:not(:first-child){scroll-margin-top:42svh}
  .part{grid-template-columns:minmax(0,1fr)}
  .stop{grid-template-columns:minmax(0,1fr);gap:2px;padding-left:30px}.stop::before{left:0}.stop::after{left:5px}
- .more li>button{grid-template-columns:minmax(0,1fr) 24px}.more li>button>span{grid-row:2}
+ .more h3>button{grid-template-columns:minmax(0,1fr) 24px}.more h3>button>span{grid-row:2}
+ .text :is(a,button){scroll-margin-top:42svh}html{scroll-padding-bottom:84px}
  .fold .gal{margin:8px 18px 18px 0}.fold .frame>button{left:-14px}.fold .frame>button:last-child{left:auto;right:-14px}
 }
+@media(max-width:350px){body header b{font-size:16px;white-space:nowrap}body nav{gap:10px}body nav a{font-size:14px}}
 @media(max-width:480px){nav a{font-size:15px}.bars div{grid-template-columns:118px minmax(0,1fr) 50px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-property:color,background-color,opacity!important}#still{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b><a href="#home">Koh Wei Zhi</a></b><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span></span></button>
-<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><span id="ink"></span></nav></div><div id="bar"></div></header>
+<a id="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><b translate="no"><a href="#home">Koh Wei Zhi</a></b><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span></span></button>
+<nav aria-label="Main"><a href="#about">About me</a><a href="#projects">Projects</a><a href="#contact">Contact</a><span id="ink"></span></nav></div><div id="bar"></div></header>
 
-<main>
-<div class="view" id="home" data-view="home">
+<main id="main" tabindex="-1">
+<div class="view" id="home" data-view="home" data-name="main page">
 <div class="wrap stage">
- <div class="pin"><canvas id="field" role="img" aria-label="A field of dots that rearranges itself into a scene for each part of the page"></canvas></div>
+ <div class="pin"><canvas id="field" role="img" aria-label="A field of dots that rearranges itself into a scene for each part of the page"></canvas><button id="still" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop2" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button></div>
  <div class="text">
   <section data-scene="0">
-   <h1 class="r name">Koh Wei Zhi</h1>
+   <h1 class="r name" translate="no">Koh Wei Zhi</h1>
    <p class="lead">Computing Science student in Singapore. I build data-heavy web apps, computer vision tools and the occasional robot.</p>
    <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta">GitHub</a><a class="u" target="_blank" rel="noopener" href="https://www.linkedin.com/in/wei-zhi-koh">LinkedIn</a><a class="u" href="#contact">Get in touch</a></div>
    <div class="pick" id="pick" aria-label="Go to a project"></div>
@@ -246,7 +276,7 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
  <section class="part"><h3>Education</h3><ol>
   <li class="r stop now"><span class="when">Sep 2025 to now</span><div><h4>BSc Computing Science</h4><p class="at">Singapore Institute of Technology and University of Glasgow</p><p>Object-oriented programming, data structures and algorithms, networking, cloud and distributed computing, and embedded systems</p></div></li>
   <li class="r stop"><span class="when">Apr 2020 to Mar 2023</span><div><h4>Diploma in Engineering with Business</h4><p class="at">Nanyang Polytechnic</p><p>Director’s List, and a distinction in Engineering Economics</p></div></li></ol></section>
- <section class="part"><h3>Skills</h3><div><div class="skills" id="skills"></div><p id="used" aria-live="polite">Pick a skill to see where I used it.</p></div></section>
+ <section class="part"><h3>Skills</h3><div><div class="skills" id="skills"></div><p id="used" aria-live="polite" aria-live="polite">Pick a skill to see where I used it.</p></div></section>
  <section class="part"><h3>Certifications</h3><ul class="certs">
   <li><h4>AWS Academy Graduate</h4><p>Cloud Architecting and Cloud Foundations</p></li>
   <li><h4>Docker and Kubernetes Fundamentals</h4><p>Dell</p></li>
@@ -254,7 +284,7 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
 </div></section>
 </div>
 
-<div class="view" id="projects" data-view="projects" hidden>
+<div class="view" id="projects" data-view="projects" data-name="projects" hidden>
 <div class="wrap stage">
  <div class="pin"></div>
  <div class="text">
@@ -276,7 +306,7 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
    </div>
    <p class="note">Results called correctly over 1,140 matches in three past seasons. On 2025/26, the one season the model had never seen, it scored 47.6%.</p>
    <p class="tech">Python, FastAPI, React, PostgreSQL, scikit-learn, CatBoost, Docker</p>
-   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://fotgenie.vercel.app/">Open the app</a><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta/Football-data-analysis">Read the code</a></div>
+   <div class="row"><a class="u" href="#fotgenie-story">Read the full story</a><a class="u" target="_blank" rel="noopener" href="https://fotgenie.vercel.app/">Open the app</a><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta/Football-data-analysis">Read the code</a></div>
   </article>
 
   <article id="smart-city" data-scene="2">
@@ -291,7 +321,7 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
    <p>Detects SSH attacks by letting several organisations train one shared model without sharing their raw logs.</p>
    <div class="does"><h3>What it does</h3><ul><li>Runs decoy SSH servers that record what attackers try</li><li>Turns those logs into training-ready data every night</li><li>Trains a model inside each organisation and combines only what it learned</li><li>Saves its progress each round, so a stopped run can resume</li></ul></div>
    <p class="tech">Python, AWS (EKS, S3), Kubernetes, Docker, Flower. Team project.</p>
-   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/zhiyu-l/CSC3104-honeypot-fl">Read the code</a></div>
+   <div class="row"><a class="u" href="#honeypots-story">Read the full story</a><a class="u" target="_blank" rel="noopener" href="https://github.com/zhiyu-l/CSC3104-honeypot-fl">Read the code</a></div>
   </article>
 
   <article id="smartrobo" data-scene="4">
@@ -309,7 +339,7 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
    <div class="does"><h3>What it does</h3><ul><li>Tracks everyone in view and tells adults from children</li><li>Flags possible strikes, pushes or climbing as short clips for a person to review</li><li>Alerts the teacher when a child lingers in a watched area or a zone gets too full</li><li>Blurs faces by default for privacy</li></ul></div>
    <div class="gal" data-videos="meerkat"></div>
    <p class="tech">Python, YOLOv8-pose, OpenCV, Streamlit. Team project.</p>
-   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/Minnnnno/Meerkat">Read the code</a></div>
+   <div class="row"><a class="u" href="#meerkat-story">Read the full story</a><a class="u" target="_blank" rel="noopener" href="https://meerkat-lemon.vercel.app/">Try the demo</a><a class="u" target="_blank" rel="noopener" href="https://github.com/Minnnnno/Meerkat">Read the code</a></div>
   </article>
  </div>
 </div>
@@ -319,6 +349,180 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
  <ul class="more" id="more"></ul>
 </div></section>
 </div>
+<div class="view story" id="honeypots-story" data-view="honeypots-story" data-up="#honeypots" data-name="honeypots story" hidden>
+<div class="wrap stage">
+ <div class="pin"></div>
+ <div class="text">
+  <section data-scene="3">
+   <h1 class="r">Turning attacks into training data</h1>
+   <p class="meta">Federated SSH Honeypots. Team project, 2026</p>
+   <p class="lead">Organisations each run a decoy server and train one shared model together, without handing over their raw logs.</p>
+   <p>Between the decoys and the model sits a job that runs every night and turns what attackers did into data the model can learn from.</p>
+  </section>
+
+  <section data-scene="8">
+   <h2 class="r">A log is a diary. A model needs numbers.</h2>
+   <p>The decoys run Cowrie, which looks like a real SSH server and writes down everything an attacker tries. That gives long files of events, one line at a time.</p>
+   <p>The job groups those lines into sessions and describes each one with the same 16 numbers, such as failed logins, commands run, files downloaded and time connected.</p>
+  </section>
+
+  <section data-scene="9">
+   <h2 class="r">It has to survive being stopped.</h2>
+   <p>A job that runs at midnight will sometimes be cut off halfway. Starting again shouldn’t lose sessions or send them twice.</p>
+   <ol class="steps"><li>Back up the raw logs to S3</li><li>Pick up to 1,000 finished sessions that haven’t been sent</li><li>Save the finished batch to disk before uploading it</li><li>Upload it, then mark those sessions as done</li></ol>
+   <p>If it stops partway through an upload, the next run finds the saved batch and sends exactly the same files to the same place.</p>
+  </section>
+
+  <section data-scene="10">
+   <h2 class="r">What if a download finishes late?</h2>
+   <p>Say an attacker starts a download and disconnects before it’s done. The result is then logged after the session has closed. A strict job would treat that as broken data and refuse the whole batch, good sessions included.</p>
+   <p>So this one accepts late download results, and still refuses anything else that arrives after closing. The extra time doesn’t count as time connected, and every batch records how many late results it had.</p>
+   <p>The decoys also get automatic health checks, which connect and leave without doing anything. The job skips those, and it still copes when a large backlog has piled up.</p>
+  </section>
+
+  <section data-scene="3">
+   <h2 class="r">The model travels. The logs stay home.</h2>
+   <p>Each organisation trains on its own sessions and sends back only what its model learned. A coordinator combines them all and returns one shared model.</p>
+   <p>That model sorts sessions into four kinds of attack: password guessing, looking around, settling in to stay, and downloading malware.</p>
+   <p>The team built and tested a scaled-down version, using simulated organisations.</p>
+   <p class="tech">Python, Cowrie, Kubernetes on AWS (EKS), S3, Docker, Flower</p>
+   <div class="row"><a class="u" target="_blank" rel="noopener" href="https://github.com/zhiyu-l/CSC3104-honeypot-fl">Read the code</a></div>
+  </section>
+ </div>
+</div>
+</div>
+
+<div class="view story" id="meerkat-story" data-view="meerkat-story" data-up="#meerkat" data-name="Meerkat story" hidden>
+<section class="band open1"><div class="wrap">
+ <h1 class="r">Knowing where every child is</h1>
+ <p class="lead">A teacher can’t watch the door, the shelves and a crying child all at once. Meerkat follows the room through its camera and tells them when a child needs a look.</p>
+ <figure><video class="loop" src="clips/meerkat-cue.mp4" poster="clips/meerkat-cue.webp" width="1024" height="548" muted loop playsinline controls preload="none" aria-label="A child walks out of the door and the teacher’s watch shows Door: Out of bounds"></video><figcaption class="note"><p>A child walks out of the door, and the watch says so. Recorded from the Meerkat prototype. The classroom is AI-generated and the watch is a mock-up.</p><p>Team project for HackRift 2026</p></figcaption></figure>
+</div></section>
+
+<section class="band flow"><div class="wrap">
+ <h2 class="r">From camera to wrist</h2>
+ <ol><li><h3>Find everyone</h3><p>A pose model marks each person’s joints, and a tracker gives them a number that follows them around the room.</p></li><li><h3>Place them</h3><p>Where their feet are decides which area they’re in. They have to stay there for a moment, so nobody flickers between two.</p></li><li><h3>Check the rule</h3><p>Every area has its own rule. Most of the time, nothing happens.</p></li><li><h3>Tell the teacher</h3><p>The wrist lights up with the area and the reason, and clears by itself once it’s over.</p></li></ol>
+</div></section>
+
+<div class="wrap stage">
+ <div class="pin"></div>
+ <div class="text">
+  <section data-scene="11">
+   <h2 class="r">Teachers draw the room themselves.</h2>
+   <p>“Near the door” means something different in every classroom, so no AI guesses it. A teacher outlines each area on the camera picture and names it.</p>
+   <p>Areas can touch but not overlap, so everyone is in one place at a time. Corners snap together, and if the camera gets nudged, a new picture keeps the same areas.</p>
+  </section>
+
+  <section data-scene="12">
+   <h2 class="r">Often, you can’t see their feet.</h2>
+   <p>A person is in an area if their feet are. But preschools are full of low tables, and the pose model guesses badly at legs it can’t see.</p>
+   <p>So Meerkat works the feet out from the best clue it has:</p>
+   <ol class="steps"><li>Where the feet were last seen</li><li>The knees, if they’re in view</li><li>The hips</li><li>The shoulders, if the hips are hidden too</li></ol>
+   <p>With nothing to go on, it says “zone unclear” instead of naming the wrong place.</p>
+  </section>
+
+  <section data-scene="13">
+   <h2 class="r">Everyone is a child until tagged.</h2>
+   <p>Height sounds like an easy way to tell adults from children. But people further back look shorter, and even after correcting for that, it can still get someone wrong.</p>
+   <p>So Meerkat starts from the safer side. Everyone counts as a child, and the teacher is tagged by hand. If a child leaves the picture and comes back with a new number, their alerts keep working.</p>
+  </section>
+
+  <section data-scene="14">
+   <h2 class="r">Faces stay blurred.</h2>
+   <p>Only heads are blurred, so nothing else in the room is hidden. The blur follows the eyes, nose and ears, or the shoulders when someone faces away.</p>
+   <p>If the camera loses a person for a moment, the blur stays where it was for a second, so a face doesn’t flash into view.</p>
+  </section>
+ </div>
+</div>
+
+<section class="band"><div class="wrap">
+ <h2 class="r">What sets off an alert</h2>
+ <ul class="rules"><li><h3>Out of bounds</h3><p>A child steps somewhere they shouldn’t be, like out of the main door.</p></li><li><h3>Watched area</h3><p>A child stays too long somewhere that’s fine to pass through.</p></li><li><h3>Too many people</h3><p>More children than the limit for that area, like the slide.</p></li><li><h3>Keep inside</h3><p>A child leaves the area they’re meant to stay in.</p></li><li><h3>No standing</h3><p>A child’s feet are on a table or shelf. Hidden feet never count.</p></li><li><h3>Face down</h3><p>Someone is lying down with no face in view.</p></li><li><h3>Rough movement</h3><p>A possible strike, push, yank or shake, flagged for a person to look at.</p></li></ul>
+</div></section>
+
+<section class="band quiet"><div class="wrap">
+ <h2 class="r">It says as little as it can.</h2>
+ <div class="three"><div><h3>No pictures on the wrist</h3><p>It gets the name of the area and the type of alert. It never gets a picture or says who it was.</p></div><div><h3>Help, only when it’s needed</h3><p>If a serious alert goes on too long, a Telegram message asks spare staff to come over. No picture is sent there either.</p></div><div><h3>Nothing recorded</h3><p>The live view keeps pictures in memory only while it runs, and the work is done on the school’s own computer.</p></div></div>
+</div></section>
+
+<section class="band last"><div class="wrap">
+ <div><h2 class="r">Where it stands</h2>
+  <p class="lead">Meerkat is a working prototype. Its flags are for a person to check, never a verdict.</p>
+  <ul class="dots"><li>It has only been tested with staged and AI-generated clips</li><li>It can’t tell where a teacher is looking</li><li>The live view can miss very quick movements</li><li>The wristband is still a mock-up on a screen</li></ul>
+  <p class="tech">Python, YOLOv8-pose, OpenCV, Streamlit</p>
+  <div class="row"><a class="u" target="_blank" rel="noopener" href="https://meerkat-lemon.vercel.app/">Try the demo</a><a class="u" target="_blank" rel="noopener" href="https://github.com/Minnnnno/Meerkat">Read the code</a></div></div>
+ <div class="gal" data-videos="meerkat"></div>
+</div></section>
+</div>
+
+<div class="view story" id="fotgenie-story" data-view="fotgenie-story" data-up="#fotgenie" data-name="FotGenie story" hidden>
+<section class="band open1"><div class="wrap">
+ <h1 class="r">Calling the match before it starts</h1>
+ <p class="lead">A winning run can hide easy opponents, and a big price tag can hide a quiet season. FotGenie uses past Premier League data to estimate who will win and what a player is worth.</p>
+ <figure><picture><source media="(max-width:860px)" srcset="images/fotgenie-match.webp" width="774" height="578"><img class="loop" loading="lazy" src="images/fotgenie-forecast.webp" width="1160" height="596" alt="FotGenie’s forecast for Brentford against Newcastle, with the chance of each result and both teams’ recent form"></picture><figcaption class="note"><p>A match forecast in the app. All three results get a chance, because even a clear favourite can lose.</p><p>Solo project</p></figcaption></figure>
+</div></section>
+
+<section class="band flow"><div class="wrap">
+ <h2 class="r">From past matches to a forecast</h2>
+ <ol><li><h3>Collect</h3><p>Results, player stats, injuries and market prices come in from five different sources.</p></li><li><h3>Match up</h3><p>Each source spells names its own way, so records are linked before anything is counted.</p></li><li><h3>Forecast</h3><p>One model looks at matches. Others look at what players are worth.</p></li><li><h3>Check</h3><p>Once the real result is in, it goes next to the forecast for anyone to see.</p></li></ol>
+</div></section>
+
+<div class="wrap stage">
+ <div class="pin"></div>
+ <div class="text">
+  <section data-scene="15">
+   <h2 class="r">It can’t peek at the answer.</h2>
+   <p>Say a team’s form is worked out from its last five matches. If the match being predicted slips into that five, the model has already seen part of the answer. It would look brilliant in testing and fail on a real weekend.</p>
+   <p>So every forecast uses only what was known before kick-off. When a match ends, it joins the history and the oldest one drops out.</p>
+  </section>
+
+  <section data-scene="16">
+   <h2 class="r">Many small guesses, one forecast.</h2>
+   <p>The match model is a random forest: hundreds of decision trees, each with its own view of the two teams. They compare:</p>
+   <ul class="dots"><li>Recent and long-term form</li><li>Form at home and away</li><li>Team strength, including who the results came against</li><li>Days of rest</li></ul>
+   <p>Their answers are averaged into a chance of a home win, a draw and an away win.</p>
+  </section>
+
+  <section data-scene="17">
+   <h2 class="r">The price isn’t always the football.</h2>
+   <p>Take a young player who’s having a great season while their price is still catching up. FotGenie looks at their age, position, minutes and performances, without looking at their own price, and gives a range for what that football is usually worth.</p>
+   <p>A price below the whole range is marked undervalued, and above it overvalued. A separate forecast, which does know the price history, estimates where the price goes next.</p>
+  </section>
+
+  <section data-scene="18">
+   <h2 class="r">Wrong forecasts stay up.</h2>
+   <p>It’s easy to look clever after the final whistle. Live forecasts are saved before kick-off, and the last one saved is the one that counts.</p>
+   <p>If the favourite loses, the app shows the miss next to the hits. Tests on old seasons are kept separate, so the two never get mixed up.</p>
+  </section>
+ </div>
+</div>
+
+<section class="band"><div class="wrap">
+ <h2 class="r">Inside the app</h2>
+ <ul class="shots"><li><button class="shot" aria-label="Enlarge: A player’s market price next to FotGenie’s own value, with the reasons behind it"><img src="images/fotgenie-value.webp" width="855" height="860" loading="lazy" alt="A player’s market price next to FotGenie’s own value, with the reasons behind it"></button><h3>See why, not only how much</h3><p>Every valuation lists what pushed it up or down, such as age, minutes or shots.</p></li><li><button class="shot" aria-label="Enlarge: A match heatmap on a football pitch"><img src="images/fotgenie-heatmap.webp" width="876" height="855" loading="lazy" alt="A match heatmap on a football pitch"></button><h3>Where the match was played</h3><p>Heatmaps show where a team or a single player was involved.</p></li><li><button class="shot" aria-label="Enlarge: A player’s season totals and how they rank in their position"><img src="images/fotgenie-player.webp" width="1026" height="710" loading="lazy" alt="A player’s season totals and how they rank in their position"></button><h3>Compared with the right players</h3><p>A midfielder is ranked against other midfielders, not against strikers.</p></li><li><button class="shot" aria-label="Enlarge: Predicted league positions next to the final ones"><img src="images/fotgenie-track-record.webp" width="1016" height="746" loading="lazy" alt="Predicted league positions next to the final ones"></button><h3>The table it predicted</h3><p>The league table forecast before the season sits beside how it really finished.</p></li></ul>
+</div></section>
+
+<section class="band quiet"><div class="wrap">
+ <h2 class="r">Messy data comes first.</h2>
+ <div class="three"><div><h3>One player, many names</h3><p>Accents and spellings differ between sources. Birth dates, positions and clubs help confirm it’s the same person, and unclear ones are checked by hand.</p></div><div><h3>Missing isn’t zero</h3><p>If a source never recorded a stat, the app says “not recorded” instead of making it look like the player did nothing.</p></div><div><h3>Updates don’t break the site</h3><p>New data replaces the old in one step. If an update fails, visitors keep seeing the last good version.</p></div></div>
+</div></section>
+
+<section class="band last"><div class="wrap">
+ <div><h2 class="r">Where it stands</h2>
+  <p class="lead">FotGenie is live. It beats guessing from past averages, but bookmakers are still better.</p>
+  <ul class="dots"><li>It can’t see a change of tactics or a last-minute injury</li><li>Accuracy moves up and down from season to season</li><li>Values are measured against Transfermarkt prices, which are estimates too</li><li>It only covers the Premier League</li></ul>
+  <p class="tech">Python, FastAPI, React, PostgreSQL, scikit-learn, CatBoost, Docker</p>
+  <div class="row"><a class="u" target="_blank" rel="noopener" href="https://fotgenie.vercel.app/">Open the app</a><a class="u" target="_blank" rel="noopener" href="https://github.com/TugboatCusta/Football-data-analysis">Read the code</a></div></div>
+ <div class="score"><h3>Results called correctly</h3>
+  <div class="bars r" role="group" aria-label="Correct match results across three test seasons">
+   <div><span>Past averages</span><i style="--v:79.7%"></i><span>43.2%</span></div>
+   <div class="me"><span>FotGenie</span><i style="--v:96.9%"></i><span>52.5%</span></div>
+   <div><span>Bookmakers</span><i style="--v:100%"></i><span>54.2%</span></div>
+  </div>
+  <p class="note">Tested on three past seasons. On the only one the model had never seen, it scored 47.6%.</p></div>
+</div></section>
+</div>
+
 </main>
 
 <footer id="contact"><div class="wrap">
@@ -332,5 +536,6 @@ footer .row div{display:flex;flex-wrap:wrap;gap:0 26px}
 <script src="content.js"></script>
 <script src="field.js"></script>
 <script src="page.js"></script>
+<script src="meerkat.js"></script>
 </body>
 </html>

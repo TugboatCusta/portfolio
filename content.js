@@ -15,7 +15,7 @@ const PICTURES={
   {src:'images/fotgenie-style-of-play.webp',caption:'A club’s style of play compared with the rest of the league'},
   {src:'images/fotgenie-track-record.webp',caption:'How last season’s table prediction turned out'}],
  skillup:[
-  {src:'images/skillup-courses.webp',caption:'The course list, with search'}],
+  {src:'images/skillup-courses.webp',caption:'The course list, with search',w:1278,h:634}],
  'flight-route':[
   {src:'images/flight-route-search.webp',caption:'Route search on a 3D globe, with a choice of three algorithms'},
   {src:'images/flight-route-graph.webp',caption:'Airports as a node graph, for replaying how each algorithm searches'}],
@@ -25,7 +25,7 @@ const PICTURES={
 // YouTube videos that play on the site. youtube is the code at the end of the video's link.
 const VIDEOS={
  smartrobo:[
-  {youtube:'O-3cIuu86ew',caption:'A full run on the track, including a 10 mm hump'},
+  {youtube:'O-3cIuu86ew',caption:'A full run on the track, including a 10 mm hump'},
   {youtube:'b0VxlQ2r320',caption:'Lifting or tipping the robot cuts its motors'}],
  meerkat:[
   {youtube:'UH0OkfFuR4E',caption:'Our HackRift 2026 demo of Meerkat'}]};
